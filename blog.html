@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iris Cai · Writing</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=62">
+    <link rel="stylesheet" href="assets/css/styles.css?v=71">
 </head>
 <body>
 
@@ -17,8 +17,22 @@
 
     <header class="wrap masthead-bar">
         <a class="home-stamp" href="index.html" aria-label="Home, Iris Cai">
-            <span class="stampmark">IC</span>
-            <span class="wordmark"><b>Iris Cai</b></span>
+            <svg class="stampmark" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+                        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="11" result="blot"/>
+                        <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 2.1" result="wear"/>
+                        <feComposite in="rough" in2="wear" operator="in"/>
+                    </filter>
+                </defs>
+                <g filter="url(#stampInk)">
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <circle cx="50" cy="50" r="35.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" fill="currentColor">IC</text>
+                </g>
+            </svg>
         </a>
         <nav>
             <a href="experience.html">experience</a>
@@ -47,6 +61,6 @@
         </div>
     </footer>
 
-    <script src="assets/js/site.js?v=52"></script>
+    <script src="assets/js/site.js?v=65"></script>
 </body>
 </html>

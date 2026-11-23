@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iris Cai</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=62">
+    <link rel="stylesheet" href="assets/css/styles.css?v=71">
 </head>
 <body>
 
@@ -17,8 +17,22 @@
 
     <header class="wrap masthead-bar">
         <a class="home-stamp" href="index.html" aria-label="Home, Iris Cai">
-            <span class="stampmark">IC</span>
-            <span class="wordmark"><b>Iris Cai</b></span>
+            <svg class="stampmark" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+                        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="11" result="blot"/>
+                        <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 2.1" result="wear"/>
+                        <feComposite in="rough" in2="wear" operator="in"/>
+                    </filter>
+                </defs>
+                <g filter="url(#stampInk)">
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <circle cx="50" cy="50" r="35.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" fill="currentColor">IC</text>
+                </g>
+            </svg>
         </a>
         <nav>
             <a href="experience.html">experience</a>
@@ -68,12 +82,10 @@
                             <span class="tape gt1"></span><span class="tape gt2"></span>
                             <div class="gallery-window">
                                 <div class="gallery-slide active"><img src="assets/IMG_2474.png" alt="Sunset 1"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_4776.png" alt="Sunset 2"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_4633.png" alt="Sunset 3"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_2477.png" alt="Sunset 4"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_7195.png" alt="Sunset 5"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_7181.png" alt="Sunset 6"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_0517.png" alt="Sunset 7"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_0543.png" alt="Sunset 8"></div>
                                 <div class="gallery-slide"><img src="assets/IMG_8842.png" alt="Sunset 9"></div>
                                 <button class="gallery-nav prev" aria-label="Previous photo">‹</button>
@@ -126,7 +138,6 @@
                                 <div class="gallery-slide"><img src="assets/snap-3.png" alt="Snapshot 3"></div>
                                 <div class="gallery-slide"><img src="assets/snap-4.png" alt="Snapshot 4"></div>
                                 <div class="gallery-slide"><img src="assets/snap-5.png" alt="Snapshot 5"></div>
-                                <div class="gallery-slide"><img src="assets/snap-6.png" alt="Snapshot 6"></div>
                                 <div class="gallery-slide"><img src="assets/snap-7.png" alt="Snapshot 7"></div>
                                 <div class="gallery-slide"><img src="assets/snap-8.png" alt="Snapshot 8"></div>
                                 <div class="gallery-slide"><img src="assets/snap-9.png" alt="Snapshot 9"></div>
@@ -145,6 +156,6 @@
     </main>
 
 
-    <script src="assets/js/site.js?v=53"></script>
+    <script src="assets/js/site.js?v=65"></script>
 </body>
 </html>

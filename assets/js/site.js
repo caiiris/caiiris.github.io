@@ -50,6 +50,16 @@
     initGallery(g, 5000 + i * 1300);
   });
 
+  /* ---------- Fold-outs: a click anywhere in an open one closes it ---------- */
+  document.querySelectorAll('details.clip-fold').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (!d.open || e.target.closest('summary, a, button')) return;
+      var sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      d.open = false;
+    });
+  });
+
   /* Bookshelf oracle + ledger live in an inline script on that page. */
   window.__siteReduceMotion = reduceMotion;
 
