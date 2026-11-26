@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iris Cai · Bookshelf</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=71">
+    <link rel="stylesheet" href="assets/css/styles.css?v=75">
 </head>
 <body>
 
@@ -45,31 +45,55 @@
             <h1 class="page-title" data-echo="BOOKSHELF">BOOKSHELF</h1>
         </div>
 
-        <div class="shelf-intro">
-            <button class="shelf-pick" id="shelfPick" type="button">pick one for me</button>
-        </div>
-
         <div id="shelf"></div>
+
+        <section class="love" aria-label="Love poems">
+            <h2 class="clip-group-title"><button class="love-pick" id="lovePick" type="button">click for a love poem</button></h2>
+            <div class="love-poem" id="lovePoem" aria-live="polite"></div>
+        </section>
     </main>
 
     <script>
     (function () {
         var RECS = [
-            { t: '"21"', a: 'Richard Siken', c: 'poems', h: 'https://www.poetryfoundation.org/poetrymagazine/poems/56104/devotions', fav: true },
-            { t: '"Devotions"', a: 'Bruce Snider', c: 'poems', h: 'https://www.poetryfoundation.org/poetrymagazine/poems/56104/devotions' },
-            { t: '"Poplar Street"', a: 'Chen Chen', c: 'poems', h: 'https://www.poetryfoundation.org/poetrymagazine/poems/58154/poplar-street' },
-            { t: '"Reasons for Staying"', a: 'Ocean Vuong', c: 'poems', h: 'https://harpers.org/archive/2021/07/reasons-for-staying-ocean-vuong/', fav: true },
-            { t: '"Social Skills Training"', a: 'Solmaz Sharif', c: 'poems', h: 'https://www.poetryfoundation.org/poems/1580548/social-skills-training' },
-            { t: '"The Oldest Living Thing in L.A."', a: 'Larry Levis', c: 'poems', h: 'https://www.poetryfoundation.org/poems/47947/the-oldest-living-thing-in-la' },
-            { t: '"What the Living Do"', a: 'Marie Howe', c: 'poems', h: 'https://poets.org/poem/what-living-do', fav: true },
-            { t: '"Winter Stars"', a: 'Larry Levis', c: 'poems', h: 'https://www.poetryfoundation.org/poems/53388/winter-stars-56d232a1c9b93', fav: true },
             { t: '"Toward an Impure Poetry"', a: 'Pablo Neruda', c: 'essays', h: 'https://www.penguin.co.in/toward-an-impure-poetry-by-pablo-neruda/' },
             { t: '"What is a Poem?"', a: 'Mark Yakich', c: 'essays', h: 'https://www.theatlantic.com/entertainment/archive/2013/11/what-is-a-poem/281835/' },
-            { t: '"Bluets"', a: 'Maggie Nelson', c: 'collections', h: 'https://www.amazon.com/Bluets-Maggie-Nelson/dp/1933517409', fav: true },
-            { t: '"Deaf Republic"', a: 'Ilya Kaminsky', c: 'collections', h: 'https://www.graywolfpress.org/books/deaf-republic', fav: true },
+            { t: '"Bluets"', a: 'Maggie Nelson', c: 'collections', h: 'https://www.amazon.com/Bluets-Maggie-Nelson/dp/1933517409' },
+            { t: '"Deaf Republic"', a: 'Ilya Kaminsky', c: 'collections', h: 'https://www.graywolfpress.org/books/deaf-republic' },
             { t: '"Lunch Poems"', a: "Frank O'Hara", c: 'collections', h: 'https://citylights.com/general-poetry/lunch-poems-pp-19/' },
             { t: '"The City in Which I Love You"', a: 'Li-Young Lee', c: 'collections', h: 'https://www.amazon.com/City-Which-American-Poets-Continuum/dp/0918526833' }
         ];
+
+        /* opening lines only; each links out to the full poem */
+        var LOVE = [
+            { t: '"21"', a: "Richard Siken", h: 'https://clodandpebble.wordpress.com/2012/08/11/21-by-richard-siken/',
+              lines: "Hold onto your voice. Hold onto your breath. Don’t make a noise,\ndon’t leave the room until I come back from the dead for you. I will\ncome back from the dead for you. This could be a city. This could be a" },
+            { t: '"Devotions"', a: "Bruce Snider", h: 'https://www.poetryfoundation.org/poetrymagazine/poems/56104/devotions',
+              lines: "Nothing passes, Lord, but what you allow.\nMornings the milky sap on my knuckles\nburns. Last night the piglets fought then suckled\nin the barn. Still no word. Our one cow\ngrazes but won’t come in. The pamphlets say:" },
+            { t: '"Early in the Morning"', a: "Li-Young Lee", h: 'https://www.poetryfoundation.org/poems/48803/early-in-the-morning',
+              lines: "While the long grain is softening\nin the water, gurgling\nover a low stove flame, before\nthe salted Winter Vegetable is sliced\nfor breakfast, before the birds,\nmy mother glides an ivory comb\nthrough her hair, heavy\nand black as calligrapher’s ink." },
+            { t: '"Instructions for Having a Soul"', a: "Joseph Fasano", h: 'https://poets.org/poem/instructions-having-soul',
+              lines: "Take it out in the rain sometimes.\nIt has vast, invisible wings that gather dirt\nand need rinsing.\nWhen it tries to kill you\nthat is because you've forgotten\nto let it look into someone's eyes\nfor longer than a minute." },
+            { t: '"Meditations in an Emergency"', a: "Cameron Awkward-Rich", h: 'https://www.poetryfoundation.org/poems/1585925/meditations-in-an-emergency', prose: 'justify',
+              lines: "I wake up & it breaks my heart. I draw the blinds & the thrill of rain breaks my heart. I go outside. I ride the train, walk among the buildings, men in Monday suits. The flight of doves, the city of tents beneath the underpass, the huddled mass, old women hawking roses, & children all of them, break my heart." },
+            { t: '"O Small Sad Ecstasy of Love"', a: "Anne Carson", h: 'https://poets.org/poem/o-small-sad-ecstasy-love',
+              lines: "I like being with you all night with closed eyes.\nWhat luck—here you are\ncoming\nalong the stars!" },
+            { t: '"The Oldest Living Thing in L.A."', a: "Larry Levis", h: 'https://www.poetryfoundation.org/poems/47947/the-oldest-living-thing-in-la',
+              lines: "At Wilshire & Santa Monica I saw an opossum\nTrying to cross the street. It was late, the street\nWas brightly lit, the opossum would take\nA few steps forward, then back away from the breath\nOf moving traffic. People coming out of the bars" },
+            { t: '"Poplar Street"', a: "Chen Chen", h: 'https://www.poetryfoundation.org/poetrymagazine/poems/58154/poplar-street',
+              lines: "Oh. Sorry. Hello. Are you on your way to work, too?\nI was just taken aback by how you also have a briefcase,\nalso small & brown. I was taken by how you seem, secretly,\nto love everything. Are you my new coworker? Oh. I see. No." },
+            { t: '"Reasons for Staying"', a: "Ocean Vuong", h: 'https://harpers.org/archive/2021/07/reasons-for-staying-ocean-vuong/',
+              lines: "The October leaves coming down, as if called.\n\nMorning fog through the wild rye beyond the train tracks.\n\nA cigarette. A good sweater. On the sagging porch. While the family sleeps.\n\nThat I woke at all & the hawk up there thought nothing of its wings." },
+            { t: '"Thank You"', a: "Ross Gay", h: 'https://www.poetryfoundation.org/poems/92120/thank-you-587653381d670',
+              lines: "If you find yourself half naked\nand barefoot in the frosty grass, hearing,\nagain, the earth's great, sonorous moan that says\nyou are the air of the now and gone, that says\nall you love will turn to dust," },
+            { t: '"Tonight I Can Write"', a: "Pablo Neruda", h: 'https://www.theguardian.com/books/2004/jul/03/featuresreviews.guardianreview27',
+              lines: "Tonight I can write the saddest lines.\n\nWrite, for example, 'The night is starry\nand the stars are blue and shiver in the distance.'\n\nThe night wind revolves in the sky and sings." },
+            { t: '"What the Living Do"', a: "Marie Howe", h: 'https://poets.org/poem/what-living-do',
+              lines: "Johnny, the kitchen sink has been clogged for days, some utensil probably fell down there.\nAnd the Drano won’t work but smells dangerous, and the crusty dishes have piled up\n\nwaiting for the plumber I still haven’t called. This is the everyday we spoke of." },
+            { t: '"Winter Stars"', a: "Larry Levis", h: 'https://www.poetryfoundation.org/poems/53388/winter-stars-56d232a1c9b93',
+              lines: "My father once broke a man’s hand\nOver the exhaust pipe of a John Deere tractor. The man,\nRubén Vásquez, wanted to kill his own father\nWith a sharpened fruit knife, & he held" }
+        ];
+
         var GROUPS = ['poems', 'essays', 'collections'];
         var shelf = document.getElementById('shelf');
 
@@ -92,17 +116,30 @@
             shelf.appendChild(ul);
         });
 
-        var rows = Array.prototype.slice.call(shelf.querySelectorAll('.shelf-row'));
-        var last = -1, timer = null;
-        document.getElementById('shelfPick').addEventListener('click', function () {
+        var pickBtn = document.getElementById('lovePick');
+        var poemBox = document.getElementById('lovePoem');
+        var last = -1;
+        pickBtn.addEventListener('click', function () {
             var i;
-            do { i = Math.floor(Math.random() * rows.length); } while (rows.length > 1 && i === last);
-            if (last > -1) rows[last].classList.remove('is-picked');
+            do { i = Math.floor(Math.random() * LOVE.length); } while (LOVE.length > 1 && i === last);
             last = i;
-            rows[i].classList.add('is-picked');
-            rows[i].scrollIntoView({ behavior: window.__siteReduceMotion ? 'auto' : 'smooth', block: 'center' });
-            clearTimeout(timer);
-            timer = setTimeout(function () { rows[i].classList.remove('is-picked'); }, 4000);
+            var p = LOVE[i];
+            poemBox.innerHTML =
+                '<div class="love-head"><span class="love-title">' + p.t + '</span><span class="shelf-author">' + p.a + '</span></div>' +
+                '<div class="love-lines"></div>' +
+                '<div class="hero-links"><a href="' + p.h + '" target="_blank" rel="noopener">read the full poem</a></div>';
+            var linesBox = poemBox.querySelector('.love-lines');
+            linesBox.classList.toggle('is-prose', !!p.prose);
+            linesBox.classList.toggle('is-justified', p.prose === 'justify');
+            p.lines.split('\n').forEach(function (text, j, all) {
+                var span = document.createElement('span');
+                span.className = text ? 'love-line' : 'love-gap';
+                span.textContent = text + (j === all.length - 1 ? '\u00a0\u2026' : '');
+                linesBox.appendChild(span);
+            });
+            poemBox.classList.remove('is-shown');
+            void poemBox.offsetWidth;
+            poemBox.classList.add('is-shown');
         });
     })();
     </script>

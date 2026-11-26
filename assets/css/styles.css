@@ -370,16 +370,6 @@ p { max-width: 68ch; }
 .toc-item .by { font-family: var(--hand); font-size: 1.3rem; color: var(--teal); white-space: nowrap; }
 
 /* ---------- Bookshelf ---------- */
-.shelf-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .6rem 1.5rem; margin: 0 0 .5rem; }
-.shelf-intro p { flex: 1 1 32ch; margin: 0; font-size: .95rem; line-height: 1.7; }
-.shelf-pick {
-  font-family: var(--type); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--ink); opacity: .75; background: none; border: 0; padding: 0; cursor: pointer;
-  transition: opacity .15s, color .15s;
-}
-.shelf-pick::before { content: '\2192  '; color: var(--rust); }
-.shelf-pick:hover { opacity: 1; color: var(--rust); }
-.shelf-pick:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 .shelf-list { list-style: none; margin: 0; padding: 0; }
 .shelf-row {
   display: flex; justify-content: space-between; align-items: baseline; gap: .3rem 1.5rem; flex-wrap: wrap;
@@ -389,8 +379,26 @@ p { max-width: 68ch; }
 .shelf-row a { font-family: var(--slab); font-weight: 600; font-size: clamp(.98rem, 1.7vw, 1.1rem); color: var(--ink); text-decoration: none; }
 .shelf-row a:hover { color: var(--rust); }
 .shelf-author { font-family: var(--type); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--olive); white-space: nowrap; }
-.shelf-row.is-picked { background-color: rgba(169, 85, 47, .09); box-shadow: -.6rem 0 0 rgba(169, 85, 47, .09), .6rem 0 0 rgba(169, 85, 47, .09); }
-.shelf-row.is-picked a { color: var(--rust); }
+.love { margin-top: 1rem; }
+.love-pick {
+  display: block; width: 100%; text-align: left; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.love-pick::after { content: ' \2192'; transition: margin-left .2s var(--ease-out); }
+.love-pick:hover::after { margin-left: .3em; }
+.love-pick:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+.love-poem:empty { display: none; }
+.love-poem { padding: 1.3rem 0 .4rem; }
+.love-poem.is-shown { animation: fadein .45s var(--ease-out) both; }
+.love-head { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem 1.5rem; flex-wrap: wrap; }
+.love-title { font-family: var(--slab); font-weight: 600; font-size: clamp(1rem, 1.8vw, 1.15rem); }
+.love-lines { font-size: .95rem; line-height: 1.8; max-width: 68ch; margin: 1rem 0 0; }
+.love-line { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+.love-gap { display: block; height: .9em; }
+.love-lines.is-prose .love-line { padding-left: 0; text-indent: 0; }
+.love-lines.is-justified { text-align: justify; hyphens: auto; }
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .love-poem.is-shown { animation: none; } }
 
 /* =========================================================
    EXPERIENCE — clippings
