@@ -154,7 +154,7 @@ body::after {
 
 .page-title {
   font-family: var(--slab); font-weight: 600; color: var(--ink); line-height: .95;
-  font-size: clamp(1.9rem, 3.6vw, 3rem); letter-spacing: .005em;
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem); letter-spacing: .04em;
   position: relative; display: inline-block; text-wrap: balance;
 }
 
