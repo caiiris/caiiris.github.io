@@ -1,0 +1,92 @@
+/* The homepage is the insert. The back, pocket and hinged flap move around it. */
+.sheet { z-index: 1; }
+.mailer {
+    --stock: #ede2c7;
+    --edge: repeating-linear-gradient(120deg, #ae4033 0 3%, #f6efdc 3% 5%, #385374 5% 8%, #f6efdc 8% 10%);
+    --lining: repeating-linear-gradient(45deg, #586777 0 2px, #627287 2px 4px);
+    pointer-events: none;
+}
+.mailer > div {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: var(--width);
+    height: var(--height);
+    container-type: inline-size;
+}
+.mail-back {
+    background: var(--lining);
+    box-shadow: 0 1px 2px #49301580, 0 6px 10px #402e1b29, 3px 22px 38px #30261938;
+}
+.mail-pocket {
+    z-index: 2;
+    background: linear-gradient(105deg, #efe7d2, #d6c6a7);
+    clip-path: polygon(0 0, 48% 54%, 52% 54%, 100% 0, 100% 100%, 0 100%);
+}
+.mail-fold {
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(0 -1px 2px #43291145);
+}
+.mail-fold::before, .mail-fold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--edge);
+    clip-path: polygon(0 100%, 50% 37%, 100% 100%);
+}
+.mail-fold::after {
+    inset: 0 0 1.6cqw;
+    background: linear-gradient(165deg, #ded0af, #f4ecd7 85%);
+    clip-path: polygon(1.6% 100%, 50% 37%, 98.4% 100%);
+}
+.mail-pocket::before, .mail-pocket::after, .flap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.mail-pocket::before {
+    background: var(--edge);
+    clip-path: polygon(0 0, 1.6% 0, 1.6% 100%, 98.4% 100%, 98.4% 0, 100% 0, 100% 100%, 0 100%);
+}
+.mail-pocket::after, .flap::after {
+    background: url(../grain.png);
+    opacity: .14;
+    mix-blend-mode: multiply;
+}
+.mail-pocket .airmail { left: 7%; bottom: 11%; width: 19%; }
+.mail-pocket .postmark { right: 5%; top: auto; bottom: 10%; width: 27%; opacity: .69; }
+.mail-lid { z-index: 3; }
+.flap {
+    position: relative;
+    height: 61%;
+    transform-origin: top;
+    filter: drop-shadow(0 1.2cqw .9cqw #49301536);
+}
+.flap::before, .flap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(0 0, 100% 0, 52% 98%, 50% 99%, 48% 98%);
+}
+.flap::before { background: linear-gradient(175deg, #fcf4df, var(--stock) 70%, #e2d3b4); }
+.mail-lid.inside .flap { filter: none; }
+.mail-lid.inside .flap::before { background: var(--lining); box-shadow: inset 0 1cqw 2cqw #25314069; }
+.mail-lid.inside .seal { display: none; }
+.seal {
+    position: absolute;
+    left: 44%;
+    top: 91%;
+    width: 12%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 53% 46% 51% 47%;
+    color: #f3d1a6;
+    font: 560 5.4cqw/1 Fraunces, Georgia, serif;
+    transform: translateY(-50%) rotate(-12deg);
+    text-shadow: 0 .3cqw .2cqw #66261c;
+    background: radial-gradient(circle, #993925 52%, #b14c33 54%, #8d3224 57%, #a43e2d 62%, #7f291f);
+    box-shadow: inset .3cqw .4cqw .4cqw #ffcb9755, 0 .5cqw .45cqw #59311b55;
+}
+html:has(.mailer:not([hidden])) { overflow: hidden; }

@@ -2,21 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Iris Cai</title>
-    <link rel="stylesheet" href="assets/css/styles.css?v=76">
+    <link rel="icon" href="assets/postage.webp">
+    <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/js/arrival.js" as="script">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/arrival.css">
 </head>
-<body>
-
-    <div class="print-marks" aria-hidden="true">
-        <span class="crop tl"></span><span class="crop tr"></span>
-        <span class="crop bl"></span><span class="crop br"></span>
-        <span class="reg"></span>
-        <span class="dogear"></span>
+<body class="home">
+    <div class="mailer" hidden aria-hidden="true">
+        <div class="mail-back"></div>
+        <div class="mail-pocket">
+            <div class="mail-fold"></div>
+            <img class="airmail" src="assets/airmail.svg" alt="">
+            <img class="postmark" src="assets/postmark.svg" alt="">
+        </div>
+        <div class="mail-lid">
+            <div class="flap">
+                <span class="seal">IC</span>
+            </div>
+        </div>
     </div>
-
+    <div class="sheet">
     <header class="wrap masthead-bar">
-        <a class="home-stamp" href="index.html" aria-label="Home, Iris Cai">
+        <a class="home-stamp" href="index.html" aria-current="page" aria-label="Home, Iris Cai">
             <svg class="stampmark" viewBox="0 0 100 100" aria-hidden="true">
                 <defs>
                     <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
@@ -34,128 +44,33 @@
                 </g>
             </svg>
         </a>
-        <nav>
+        <nav aria-label="Main">
             <a href="experience.html">experience</a>
             <a href="reading-recs.html">bookshelf</a>
+            <a href="photos.html">photos</a>
         </nav>
     </header>
-
     <main class="wrap">
-        <section class="hero">
-            <div class="hero-head">
-                <h1 class="display">Iris <span class="accent">Cai</span></h1>
-                <nav class="hero-links" aria-label="Contact">
-                    <a href="https://x.com/caiiris1011" target="_blank" rel="noopener">twitter</a>
-                    <a href="https://github.com/caiiris" target="_blank" rel="noopener">github</a>
-                    <a href="https://www.linkedin.com/in/iris-cai-b19082228/" target="_blank" rel="noopener">linkedin</a>
+        <section class="intro" aria-labelledby="name">
+            <figure class="portrait">
+                <img class="print" src="assets/iris-portrait.webp" alt="Iris Cai smiling under strings of lights">
+                <img class="flower" src="assets/pressed-flower-1.webp" alt="">
+            </figure>
+            <div class="bio">
+                <h1 id="name">Iris <em>Cai</em></h1>
+                <p>I'm a sophomore at Stanford studying CS and Political Science on the IR track. I'm broadly interested in the technical and policy implications of frontier technologies.</p>
+                <p>Currently, at <a href="https://sparai.org/" target="_blank" rel="noopener">SPAR</a>, I'm researching training-data attribution methods for robust unlearning.</p>
+                <p>When not busy, I'm hunting down boba shops around the Bay, writing, or (more often) thinking about writing. Feel free to find me at iriscai [at] stanford [dot] edu. :)</p>
+                <nav class="contact" aria-label="Contact">
+                    <a href="https://github.com/caiiris">github</a>
+                    <a href="https://x.com/caiiris1011">twitter</a>
+                    <a href="https://www.linkedin.com/in/iris-cai-b19082228/">linkedin</a>
                 </nav>
-            </div>
-            <div class="hero-grid">
-                <div class="hero-copy">
-                    <div class="bio">
-                        <p>I'm a sophomore at Stanford studying CS and Political Science on the IR track. I'm broadly interested in the technical and policy implications of frontier technologies.</p>
-                        <p>Currently, at <a href="https://sparai.org/" target="_blank" rel="noopener">SPAR</a>, I'm researching training-data attribution methods for robust unlearning.</p>
-                        <p>When not busy, I'm hunting down boba shops around the Bay, writing, or (more often) thinking about writing. Feel free to find me at iriscai [at] stanford [dot] edu. :)</p>
-                    </div>
-                </div>
-
-                <div class="plate">
-                    <div class="photo main">
-                        <img src="assets/iris-portrait.png" alt="Iris Cai">
-                    </div>
-                    <img class="flower" src="assets/pressed-flower-1.png" alt="" aria-hidden="true">
-
-                </div>
-            </div>
-        </section>
-
-        <hr class="rule-dashed">
-
-        <section class="section" id="photos">
-            <div class="gallery-row scrapbook">
-                <div class="gallery-col">
-                    <div class="gallery-item item-sunsets">
-                        <div class="section-head">
-                            <h2>digital sunsets</h2>
-                        </div>
-                        <div class="gallery">
-                            <span class="tape gt1"></span><span class="tape gt2"></span>
-                            <div class="gallery-window">
-                                <div class="gallery-slide active"><img src="assets/IMG_2474.png" alt="Sunset 1"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_4633.png" alt="Sunset 3"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_2477.png" alt="Sunset 4"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_7195.png" alt="Sunset 5"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_7181.png" alt="Sunset 6"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_0543.png" alt="Sunset 8"></div>
-                                <div class="gallery-slide"><img src="assets/IMG_8842.png" alt="Sunset 9"></div>
-                                <button class="gallery-nav prev" aria-label="Previous photo">‹</button>
-                                <button class="gallery-nav next" aria-label="Next photo">›</button>
-                            </div>
-                            <div class="gallery-dots" role="tablist" aria-label="Choose photo"></div>
-                        </div>
-                    </div>
-
-                    <div class="gallery-item item-food">
-                        <div class="section-head">
-                            <h2>food</h2>
-                        </div>
-                        <div class="gallery gallery-food">
-                            <span class="tape gt1"></span><span class="tape gt2"></span>
-                            <div class="gallery-window">
-                                <div class="gallery-slide active"><img src="assets/food-1.jpg" alt="French toast with ice cream and latte art"></div>
-                                <div class="gallery-slide"><img src="assets/food-2.jpg" alt="Brunch spread with salmon toast and omelette"></div>
-                                <div class="gallery-slide"><img src="assets/food-3.jpg" alt="Brunch board with egg, bacon and French toast"></div>
-                                <div class="gallery-slide"><img src="assets/food-4.jpg" alt="Fried chicken skillet with egg"></div>
-                                <div class="gallery-slide"><img src="assets/food-5.jpg" alt="BBQ ribs and brisket tray with sides"></div>
-                                <div class="gallery-slide"><img src="assets/food-6.jpg" alt="Korean banchan spread"></div>
-                                <div class="gallery-slide"><img src="assets/food-7.jpg" alt="Sichuan hotpot and dishes"></div>
-                                <div class="gallery-slide"><img class="pos-high" src="assets/food-8.jpg" alt="Sashimi and nigiri plate"></div>
-                                <div class="gallery-slide"><img class="pos-low" src="assets/food-9.jpg" alt="Salad served in a paper wrap"></div>
-                                <div class="gallery-slide"><img src="assets/food-10.jpg" alt="Salad bowl with falafel"></div>
-                                <div class="gallery-slide"><img class="shift-right" src="assets/food-11.jpg" alt="Pizza and shared table spread"></div>
-                                <div class="gallery-slide"><img src="assets/food-12.jpg" alt="Matcha waffles with strawberries"></div>
-                                <div class="gallery-slide"><img class="pos-high" src="assets/food-13.jpg" alt="Matcha lava toast with green tea ice cream"></div>
-                                <div class="gallery-slide"><img src="assets/food-14.jpg" alt="Cake display case with orchids"></div>
-                                <div class="gallery-slide"><img src="assets/food-15.jpg" alt="Panda-shaped bread buns"></div>
-                                <button class="gallery-nav prev" aria-label="Previous photo">‹</button>
-                                <button class="gallery-nav next" aria-label="Next photo">›</button>
-                            </div>
-                            <div class="gallery-dots" role="tablist" aria-label="Choose photo"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gallery-col">
-                    <div class="gallery-item item-snaps">
-                        <div class="section-head">
-                            <h2>snapshots</h2>
-                        </div>
-                        <div class="gallery gallery-alt">
-                            <span class="tape gt1"></span><span class="tape gt2"></span>
-                            <div class="gallery-window">
-                                <div class="gallery-slide active"><img src="assets/snap-1.png" alt="Snapshot 1"></div>
-                                <div class="gallery-slide"><img src="assets/snap-2.png" alt="Snapshot 2"></div>
-                                <div class="gallery-slide"><img src="assets/snap-3.png" alt="Snapshot 3"></div>
-                                <div class="gallery-slide"><img src="assets/snap-4.png" alt="Snapshot 4"></div>
-                                <div class="gallery-slide"><img src="assets/snap-5.png" alt="Snapshot 5"></div>
-                                <div class="gallery-slide"><img src="assets/snap-7.png" alt="Snapshot 7"></div>
-                                <div class="gallery-slide"><img src="assets/snap-8.png" alt="Snapshot 8"></div>
-                                <div class="gallery-slide"><img src="assets/snap-9.png" alt="Snapshot 9"></div>
-                                <div class="gallery-slide"><img src="assets/snap-10.png" alt="Snapshot 10"></div>
-                                <div class="gallery-slide"><img src="assets/snap-11.png" alt="Snapshot 11"></div>
-                                <div class="gallery-slide"><img src="assets/snap-12.png" alt="Snapshot 12"></div>
-                                <button class="gallery-nav prev" aria-label="Previous photo">‹</button>
-                                <button class="gallery-nav next" aria-label="Next photo">›</button>
-                            </div>
-                            <div class="gallery-dots" role="tablist" aria-label="Choose photo"></div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
     </main>
-
-
-    <script src="assets/js/site.js?v=65"></script>
+    <span class="dogear" aria-hidden="true"></span>
+    </div>
+    <script src="assets/js/arrival.js"></script>
 </body>
 </html>

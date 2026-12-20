@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iris Cai · Photos</title>
+    <link rel="icon" href="assets/postage.webp">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/photos.js"></script>
+</head>
+<body>
+    <header class="wrap masthead-bar">
+        <a class="home-stamp" href="index.html" aria-label="Home, Iris Cai">
+            <svg class="stampmark" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+                        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="grain"/>
+                        <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="11" result="blot"/>
+                        <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2 0 0 0 2.1" result="wear"/>
+                        <feComposite in="rough" in2="wear" operator="in"/>
+                    </filter>
+                </defs>
+                <g filter="url(#stampInk)">
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <circle cx="50" cy="50" r="35.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" fill="currentColor">IC</text>
+                </g>
+            </svg>
+        </a>
+        <nav aria-label="Main">
+            <a href="experience.html">experience</a>
+            <a href="reading-recs.html">bookshelf</a>
+            <a href="photos.html" aria-current="page">photos</a>
+        </nav>
+    </header>
+    <main class="wrap">
+        <h1>Photos</h1>
+        <div class="scrapbook">
+        <section class="gallery sunsets" aria-labelledby="sunsets">
+        <h2 id="sunsets">digital sunsets</h2>
+        <div class="album">
+            <a href="assets/IMG_2474.webp"><img loading="lazy" src="assets/IMG_2474.webp" alt="Orange clouds reflected in the water"></a>
+            <a href="assets/IMG_4633.webp"><img loading="lazy" src="assets/IMG_4633.webp" alt="A bridge at dusk"></a>
+            <a href="assets/IMG_2477.webp"><img loading="lazy" src="assets/IMG_2477.webp" alt="Flame red sunset over the marsh"></a>
+            <a href="assets/IMG_7195.webp"><img loading="lazy" src="assets/IMG_7195.webp" alt="Pale light over the wetlands"></a>
+            <a href="assets/IMG_7181.webp"><img loading="lazy" src="assets/IMG_7181.webp" alt="The blue hour"></a>
+            <a href="assets/IMG_0543.webp"><img loading="lazy" src="assets/IMG_0543.webp" alt="Headlights at a rainy intersection"></a>
+            <a href="assets/IMG_8842.webp"><img loading="lazy" src="assets/IMG_8842.webp" alt="A figure on the shore at dusk"></a>
+        </div>
+        </section>
+        <section class="gallery snapshots" aria-labelledby="snapshots">
+        <h2 id="snapshots">snapshots</h2>
+        <div class="album">
+            <a href="assets/snap-1.webp"><img loading="lazy" src="assets/snap-1.webp" alt="Friends holding flowers"></a>
+            <a href="assets/snap-2.webp"><img loading="lazy" src="assets/snap-2.webp" alt="A seaside portrait at golden hour"></a>
+            <a href="assets/snap-3.webp"><img loading="lazy" src="assets/snap-3.webp" alt="A childhood photograph in a park"></a>
+            <a href="assets/snap-4.webp"><img loading="lazy" src="assets/snap-4.webp" alt="A picnic in the city after dark"></a>
+            <a href="assets/snap-5.webp"><img loading="lazy" src="assets/snap-5.webp" alt="By the waterfront and Ferris wheel"></a>
+            <a href="assets/snap-7.webp"><img loading="lazy" src="assets/snap-7.webp" alt="Speaking in a gallery"></a>
+            <a href="assets/snap-8.webp"><img loading="lazy" src="assets/snap-8.webp" alt="Standing beside wheels of cheese"></a>
+            <a href="assets/snap-9.webp"><img loading="lazy" src="assets/snap-9.webp" alt="A green doorway in a brick wall"></a>
+            <a href="assets/snap-10.webp"><img loading="lazy" src="assets/snap-10.webp" alt="Browsing a shop"></a>
+            <a href="assets/snap-11.webp"><img loading="lazy" src="assets/snap-11.webp" alt="Two friends by the coast"></a>
+            <a href="assets/snap-12.webp"><img loading="lazy" src="assets/snap-12.webp" alt="In a doorway"></a>
+        </div>
+        </section>
+        <section class="gallery food" aria-labelledby="food">
+        <h2 id="food">food</h2>
+        <div class="album">
+            <a href="assets/food-1.webp"><img loading="lazy" src="assets/food-1.webp" alt="French toast with ice cream and latte art"></a>
+            <a href="assets/food-2.webp"><img loading="lazy" src="assets/food-2.webp" alt="Brunch spread with salmon toast and omelette"></a>
+            <a href="assets/food-3.webp"><img loading="lazy" src="assets/food-3.webp" alt="Brunch board with egg, bacon and French toast"></a>
+            <a href="assets/food-4.webp"><img loading="lazy" src="assets/food-4.webp" alt="Fried chicken skillet with egg"></a>
+            <a href="assets/food-5.webp"><img loading="lazy" src="assets/food-5.webp" alt="Tuna on crispy rice beside a bowl of assorted sashimi"></a>
+            <a href="assets/food-6.webp"><img loading="lazy" src="assets/food-6.webp" alt="Korean banchan spread"></a>
+            <a href="assets/food-7.webp"><img loading="lazy" src="assets/food-7.webp" alt="Sichuan hotpot and dishes"></a>
+            <a href="assets/food-8.webp"><img loading="lazy" src="assets/food-8.webp" alt="Sashimi and nigiri plate"></a>
+            <a href="assets/food-9.webp"><img loading="lazy" src="assets/food-9.webp" alt="Salad served in a paper wrap"></a>
+            <a href="assets/food-10.webp"><img loading="lazy" src="assets/food-10.webp" alt="Salad bowl with falafel"></a>
+            <a href="assets/food-11.webp"><img loading="lazy" src="assets/food-11.webp" alt="Pizza and shared table spread"></a>
+            <a href="assets/food-12.webp"><img loading="lazy" src="assets/food-12.webp" alt="Matcha waffles with strawberries"></a>
+            <a href="assets/food-13.webp"><img loading="lazy" src="assets/food-13.webp" alt="Matcha lava toast with green tea ice cream"></a>
+            <a href="assets/food-14.webp"><img loading="lazy" src="assets/food-14.webp" alt="Cake display case with orchids"></a>
+            <a href="assets/food-15.webp"><img loading="lazy" src="assets/food-15.webp" alt="Panda-shaped bread buns"></a>
+        </div>
+        </section>
+        </div>
+        <template id="controls">
+            <button type="button" class="prev" aria-label="Previous photo">‹</button>
+            <button type="button" class="next" aria-label="Next photo">›</button>
+            <div class="dots"></div>
+        </template>
+        <dialog id="viewer" aria-label="Photo viewer">
+            <button class="close" type="button" autofocus aria-label="Close photo">×</button>
+            <img alt="">
+            <div class="actions">
+                <button type="button" aria-label="Previous photo">← prev</button>
+                <span aria-live="polite"></span>
+                <button type="button" aria-label="Next photo">next →</button>
+            </div>
+        </dialog>
+    </main>
+    <footer class="wrap"><nav class="contact" aria-label="Contact">
+            <a href="https://github.com/caiiris">github</a>
+            <a href="https://x.com/caiiris1011">twitter</a>
+            <a href="https://www.linkedin.com/in/iris-cai-b19082228/">linkedin</a>
+        </nav></footer>
+    <span class="dogear" aria-hidden="true"></span>
+</body>
+</html>

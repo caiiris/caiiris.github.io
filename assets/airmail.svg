@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 158 58">
+  <rect x="1" y="1" width="156" height="56" rx="2" fill="#325580"/>
+  <g fill="#f8f5eb">
+    <path d="M8 30l9-1L30 13l4-.5-7 16 15-1 5-6h2l-2 8 2 7h-2l-5-5-15 1 6 15-4-1-12-14-9-1q-5-1 0-2" transform="rotate(167 28 30)"/>
+    <g font-family="Helvetica,Arial,sans-serif" font-weight="bold" text-anchor="middle">
+      <text x="102" y="24" font-size="13" letter-spacing="1.5">BY AIR MAIL</text>
+      <path d="M54 29h96v1H54z"/>
+      <text x="102" y="45" font-size="13" letter-spacing="1.9">PAR AVION</text>
+    </g>
+  </g>
+</svg>
